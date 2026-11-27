@@ -2,7 +2,7 @@
   "name": "blyx-sprite-sheet",
   "displayName": "Sprite Sheet for Blyx",
   "publisher": "RahulChaube",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Assign frames into a fixed-capacity sprite atlas and reject an incomplete finalization.",
   "license": "MIT",
   "engines": {

@@ -2,7 +2,9 @@
 
 Assign frames into a fixed-capacity sprite atlas and reject an incomplete finalization.
 
-Audio, images and video · framework · 0.1.1
+Audio, images and video · framework · 0.1.2
+
+Framework bird: Gouldian finch.
 
 ## Drive the workflow
 
@@ -31,10 +33,10 @@ blyxc native-run main.blyx -- allocate 3 frame 2 frame 1 seal 0 mipmaps 0
 ## Try the published project
 
 ```sh
-nest demo sprite_sheet@0.1.1
+nest demo sprite_sheet@0.1.2
 blyxc native-run sprite_sheet-demo/main.blyx
 ```
 
-Install with `nest add sprite_sheet@0.1.1` and import `vendor::sprite_sheet::sprite_sheet`.
+Install with `nest add sprite_sheet@0.1.2` and import `vendor::sprite_sheet::sprite_sheet`.
 
 Maintained by Rahul Chaube. [Blyx](https://www.blyx-lang.space) · [GitHub](https://github.com/Rahulchaube1) · [LinkedIn](https://www.linkedin.com/in/rahulchaube1) · [Sponsor](https://github.com/sponsors/Rahulchaube1)
