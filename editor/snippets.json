@@ -1,0 +1,27 @@
+{
+  "sprite_sheet_start": {
+    "prefix": "sprite_sheet_start",
+    "body": "sprite_sheet_start()",
+    "description": "Sprite Sheet \u00b7 Assign frames into a fixed-capacity sprite atlas and reject an incomplete finalization."
+  },
+  "sprite_sheet_step": {
+    "prefix": "sprite_sheet_step",
+    "body": "sprite_sheet_step(${1:snapshot}, ${2:event}, ${3:value})",
+    "description": "Sprite Sheet \u00b7 Assign frames into a fixed-capacity sprite atlas and reject an incomplete finalization."
+  },
+  "sprite_sheet_command": {
+    "prefix": "sprite_sheet_command",
+    "body": "sprite_sheet_command(${1:snapshot})",
+    "description": "Sprite Sheet \u00b7 Assign frames into a fixed-capacity sprite atlas and reject an incomplete finalization."
+  },
+  "sprite_sheet_replay": {
+    "prefix": "sprite_sheet_replay",
+    "body": "sprite_sheet_replay(${1:events}, ${2:values})",
+    "description": "Sprite Sheet \u00b7 Assign frames into a fixed-capacity sprite atlas and reject an incomplete finalization."
+  },
+  "Import sprite_sheet": {
+    "prefix": "use_sprite_sheet",
+    "body": "use vendor::sprite_sheet::sprite_sheet;",
+    "description": "Import the installed Sprite Sheet module"
+  }
+}

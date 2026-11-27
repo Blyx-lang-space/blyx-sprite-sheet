@@ -1,0 +1,41 @@
+use std::cli;
+use std::text;
+use vendor::sprite_sheet::sprite_sheet;
+
+fn main() {
+    let arguments = cli_args();
+    if args_len(arguments) > 0 {
+        if args_len(arguments) % 2 != 0 {
+            stderr_line("Expected event and value pairs");
+            process_exit(2);
+        }
+        let mut live = sprite_sheet_start();
+        let mut i = 0;
+        while i < args_len(arguments) {
+            let input = args_at(arguments, i + 1);
+            if !text_is_number(input) {
+                stderr_line("Expected a whole numeric event value");
+                process_exit(2);
+            }
+            live = sprite_sheet_step(live, args_at(arguments, i), text_number(input));
+            let command = sprite_sheet_command(live);
+            println!(command);
+            if command == "reject" { process_exit(1); }
+            i += 2;
+        }
+        return;
+    }
+    let mut state = sprite_sheet_start();
+    state = sprite_sheet_step(state, "allocate", 3.0);
+    println!(sprite_sheet_command(state));
+    state = sprite_sheet_step(state, "frame", 2.0);
+    println!(sprite_sheet_command(state));
+    state = sprite_sheet_step(state, "seal", 0.0);
+    println!(sprite_sheet_command(state));
+    state = sprite_sheet_step(state, "frame", 1.0);
+    println!(sprite_sheet_command(state));
+    state = sprite_sheet_step(state, "seal", 0.0);
+    println!(sprite_sheet_command(state));
+    state = sprite_sheet_step(state, "mipmaps", 0.0);
+    println!(sprite_sheet_command(state));
+}

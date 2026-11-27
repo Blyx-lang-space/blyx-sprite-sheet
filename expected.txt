@@ -1,0 +1,6 @@
+reserve_cells
+occupy_cells
+reject
+occupy_cells
+emit_atlas
+write_texture

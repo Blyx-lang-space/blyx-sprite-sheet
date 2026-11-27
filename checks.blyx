@@ -1,0 +1,38 @@
+use std::cli;
+use vendor::sprite_sheet::sprite_sheet;
+
+fn main() {
+    let mut state = sprite_sheet_start();
+    state = sprite_sheet_step(state, "allocate", 3.0);
+    println!(sprite_sheet_command(state));
+    state = sprite_sheet_step(state, "frame", 2.0);
+    println!(sprite_sheet_command(state));
+    state = sprite_sheet_step(state, "seal", 0.0);
+    println!(sprite_sheet_command(state));
+    state = sprite_sheet_step(state, "frame", 1.0);
+    println!(sprite_sheet_command(state));
+    state = sprite_sheet_step(state, "seal", 0.0);
+    println!(sprite_sheet_command(state));
+    state = sprite_sheet_step(state, "mipmaps", 0.0);
+    println!(sprite_sheet_command(state));
+    println!(len(sprite_sheet_step([], "bad", 0.0)));
+    println!(sprite_sheet_command(sprite_sheet_step(sprite_sheet_start(), "unrecognized", 0.0)));
+    println!(len(sprite_sheet_replay(args_new(), [1])));
+    let mut events = args_new();
+    events = args_push(events, "allocate");
+    events = args_push(events, "frame");
+    events = args_push(events, "frame");
+    events = args_push(events, "seal");
+    events = args_push(events, "mipmaps");
+    println!(sprite_sheet_command(sprite_sheet_replay(events, [3, 2, 1, 0, 0])));
+    let branch_0 = sprite_sheet_step([0, 0, 0], "allocate", 1.0);
+    println!(at(branch_0, 0) == 1.0 && at(branch_0, 1) == 1.0 && sprite_sheet_command(branch_0) == "reserve_cells");
+    let branch_1 = sprite_sheet_step([1, 1, 0], "frame", 1.0);
+    println!(at(branch_1, 0) == 1.0 && at(branch_1, 1) == 0.0 && sprite_sheet_command(branch_1) == "occupy_cells");
+    let branch_2 = sprite_sheet_step([1, 0, 0], "seal", 0.0);
+    println!(at(branch_2, 0) == 2.0 && at(branch_2, 1) == 0.0 && sprite_sheet_command(branch_2) == "emit_atlas");
+    let branch_3 = sprite_sheet_step([2, 0, 0], "mipmaps", 0.0);
+    println!(at(branch_3, 0) == 3.0 && at(branch_3, 1) == 0.0 && sprite_sheet_command(branch_3) == "write_texture");
+    let branch_4 = sprite_sheet_step([1, 0, 0], "abandon", 0.0);
+    println!(at(branch_4, 0) == 0.0 && at(branch_4, 1) == 0.0 && sprite_sheet_command(branch_4) == "release_cells");
+}
