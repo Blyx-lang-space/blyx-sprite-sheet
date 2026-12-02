@@ -1,0 +1,60 @@
+// Return zero on success or the one-based number of the first failed installation check.
+use std::cli;
+use sprite_sheet;
+
+pub fn sprite_sheet_verify_install() -> i64 {
+    let mut state = sprite_sheet_start();
+    state = sprite_sheet_step(state, "allocate", 3.0);
+    if (sprite_sheet_command(state)) != "reserve_cells" { return 1; }
+    state = sprite_sheet_step(state, "frame", 2.0);
+    if (sprite_sheet_command(state)) != "occupy_cells" { return 2; }
+    state = sprite_sheet_step(state, "seal", 0.0);
+    if (sprite_sheet_command(state)) != "reject" { return 3; }
+    state = sprite_sheet_step(state, "frame", 1.0);
+    if (sprite_sheet_command(state)) != "occupy_cells" { return 4; }
+    state = sprite_sheet_step(state, "seal", 0.0);
+    if (sprite_sheet_command(state)) != "emit_atlas" { return 5; }
+    state = sprite_sheet_step(state, "mipmaps", 0.0);
+    if (sprite_sheet_command(state)) != "write_texture" { return 6; }
+    if (len(sprite_sheet_step([], "bad", 0.0))) != 0 { return 7; }
+    if (sprite_sheet_command(sprite_sheet_step(sprite_sheet_start(), "unrecognized", 0.0))) != "reject" { return 8; }
+    if (len(sprite_sheet_replay(args_new(), [1]))) != 0 { return 9; }
+    let mut events = args_new();
+    events = args_push(events, "allocate");
+    events = args_push(events, "frame");
+    events = args_push(events, "frame");
+    events = args_push(events, "seal");
+    events = args_push(events, "mipmaps");
+    if (sprite_sheet_command(sprite_sheet_replay(events, [3, 2, 1, 0, 0]))) != "write_texture" { return 10; }
+    let branch_0 = sprite_sheet_step([0, 0, 0], "allocate", 1.0);
+    if (at(branch_0, 0) == 1.0 && at(branch_0, 1) == 1.0 && sprite_sheet_command(branch_0) == "reserve_cells") != true { return 11; }
+    let branch_1 = sprite_sheet_step([1, 1, 0], "frame", 1.0);
+    if (at(branch_1, 0) == 1.0 && at(branch_1, 1) == 0.0 && sprite_sheet_command(branch_1) == "occupy_cells") != true { return 12; }
+    let branch_2 = sprite_sheet_step([1, 0, 0], "seal", 0.0);
+    if (at(branch_2, 0) == 2.0 && at(branch_2, 1) == 0.0 && sprite_sheet_command(branch_2) == "emit_atlas") != true { return 13; }
+    let branch_3 = sprite_sheet_step([2, 0, 0], "mipmaps", 0.0);
+    if (at(branch_3, 0) == 3.0 && at(branch_3, 1) == 0.0 && sprite_sheet_command(branch_3) == "write_texture") != true { return 14; }
+    let branch_4 = sprite_sheet_step([1, 0, 0], "abandon", 0.0);
+    if (at(branch_4, 0) == 0.0 && at(branch_4, 1) == 0.0 && sprite_sheet_command(branch_4) == "release_cells") != true { return 15; }
+    0
+}
+
+// Describe a failing installation check without writing to standard output.
+pub fn sprite_sheet_check_name(code: i64) -> str {
+    if code == 1 { return "allocate 3.0: reserve_cells"; }
+    if code == 2 { return "frame 2.0: occupy_cells"; }
+    if code == 3 { return "seal 0.0: reject"; }
+    if code == 4 { return "frame 1.0: occupy_cells"; }
+    if code == 5 { return "seal 0.0: emit_atlas"; }
+    if code == 6 { return "mipmaps 0.0: write_texture"; }
+    if code == 7 { return "len(sprite_sheet_step([], \"bad\", 0.0))"; }
+    if code == 8 { return "sprite_sheet_command(sprite_sheet_step(sprite_sheet_start(), \"unrecognized\", 0.0))"; }
+    if code == 9 { return "len(sprite_sheet_replay(args_new(), [1]))"; }
+    if code == 10 { return "sprite_sheet_command(sprite_sheet_replay(events, [3, 2, 1, 0, 0]))"; }
+    if code == 11 { return "at(branch_0, 0) == 1.0 && at(branch_0, 1) == 1.0 && sprite_sheet_command(branch_0) == \"reserve_cells\""; }
+    if code == 12 { return "at(branch_1, 0) == 1.0 && at(branch_1, 1) == 0.0 && sprite_sheet_command(branch_1) == \"occupy_cells\""; }
+    if code == 13 { return "at(branch_2, 0) == 2.0 && at(branch_2, 1) == 0.0 && sprite_sheet_command(branch_2) == \"emit_atlas\""; }
+    if code == 14 { return "at(branch_3, 0) == 3.0 && at(branch_3, 1) == 0.0 && sprite_sheet_command(branch_3) == \"write_texture\""; }
+    if code == 15 { return "at(branch_4, 0) == 0.0 && at(branch_4, 1) == 0.0 && sprite_sheet_command(branch_4) == \"release_cells\""; }
+    ""
+}

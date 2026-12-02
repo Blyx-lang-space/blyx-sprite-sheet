@@ -1,0 +1,14 @@
+use std::cli;
+use std::text;
+use verification;
+
+fn main() {
+    let failed = sprite_sheet_verify_install();
+    if failed != 0 {
+        stderr_line("sprite_sheet: installation check failed");
+        stderr_line(int_text(failed));
+        stderr_line(sprite_sheet_check_name(failed));
+        process_exit(1);
+    }
+    println!("sprite_sheet: installation checks passed");
+}
